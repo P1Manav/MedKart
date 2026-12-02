@@ -185,7 +185,7 @@ test.describe('MedKart Full Pharmacy Lifecycle Flow', () => {
 
     // Verify 404 headline and calm teal design system elements
     await expect(page.locator('h1')).toContainText('Page Not Found');
-    await expect(page.getByText('404 Error')).toBeVisible();
+    await expect(page.getByText('404', { exact: true })).toBeVisible();
 
     // Verify Return to Home link exists and navigates properly
     const returnHomeLink = page.getByRole('link', { name: /Return to Home/i });
