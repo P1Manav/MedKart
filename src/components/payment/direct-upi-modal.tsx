@@ -133,10 +133,10 @@ export const DirectUpiModal: React.FC<DirectUpiModalProps> = ({
       <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 text-[#190042] border border-[#e3ddef] animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3 border-b border-[#e3ddef] mb-4">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#f3effa] text-[#190042] border border-[#190042]/20">
-              Path B — Direct UPI Transfer
+            <span className="text-xs font-medium px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-200">
+              Path B · Direct UPI Transfer
             </span>
-            <h3 className="text-xl font-black text-[#190042] mt-1">Real UPI Transfer</h3>
+            <h3 className="text-lg font-semibold text-stone-900 mt-1.5">Real UPI Transfer</h3>
           </div>
           <button
             onClick={handleFinish}
@@ -158,9 +158,9 @@ export const DirectUpiModal: React.FC<DirectUpiModalProps> = ({
                 <strong className="font-mono text-[#190042]">{payeeVpa}</strong>
               </div>
             )}
-            <div className="flex justify-between items-center pt-1 border-t border-[#e3ddef]">
-              <span className="text-[#4a3e65] font-semibold">Total Payable:</span>
-              <strong className="text-lg font-black text-[#190042]">₹{amount.toFixed(2)}</strong>
+            <div className="flex justify-between items-center pt-1 border-t border-stone-200">
+              <span className="text-stone-600 font-medium">Total Payable</span>
+              <strong className="text-lg font-semibold text-stone-900 tabular-nums">₹{amount.toFixed(2)}</strong>
             </div>
           </div>
 
@@ -197,7 +197,7 @@ export const DirectUpiModal: React.FC<DirectUpiModalProps> = ({
                 onClick={handleCopyUri}
                 className="w-full text-xs text-[#4a3e65] hover:text-[#190042] font-medium underline py-1 cursor-pointer"
               >
-                {copied ? '✓ UPI Intent URI copied to clipboard' : 'Copy raw UPI URI string'}
+                {copied ? 'UPI Intent URI copied to clipboard' : 'Copy raw UPI URI string'}
               </button>
             </div>
           )}
@@ -214,7 +214,7 @@ export const DirectUpiModal: React.FC<DirectUpiModalProps> = ({
               placeholder="e.g. 401234567890"
               className="w-full px-3 py-2 border border-[#e3ddef] bg-white rounded-md text-xs font-mono text-[#190042] focus:border-[#B69D0C] focus:outline-none"
             />
-            <span className="text-[10px] text-[#796e94] block">
+            <span className="text-xs text-stone-500 block">
               Enter the 12-digit UPI reference ID from your banking app so store staff can immediately match it.
             </span>
             {utrError && (

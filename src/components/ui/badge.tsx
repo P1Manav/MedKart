@@ -12,18 +12,18 @@ export const Badge: React.FC<BadgeProps> = ({
   ...props
 }) => {
   const base =
-    'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold tracking-wide border select-none';
+    'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border select-none tabular-nums';
 
   const variants = {
-    default: 'bg-[#f3effa] text-[#190042] border-[#190042]/20',
+    default: 'bg-stone-100 text-stone-800 border-stone-200',
     otc: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    h: 'bg-[#f3effa] text-[#190042] border-[#190042]/40 font-bold',
-    h1: 'bg-[#fcf8db] text-[#7b6905] border-[#B69D0C] font-extrabold',
-    gold: 'bg-[#B69D0C] text-[#190042] border-[#9c8609] font-bold shadow-2xs',
+    h: 'bg-stone-100 text-[#190042] border-stone-300 font-semibold',
+    h1: 'bg-[#fcf8db] text-[#7b6905] border-[#B69D0C]/50 font-semibold',
+    gold: 'bg-[#fcf8db] text-[#7b6905] border-[#B69D0C]/60 font-medium',
     blocked: 'bg-red-50 text-red-800 border-red-200 line-through decoration-red-400',
     success: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    caution: 'bg-[#fef9c3] text-[#7b6905] border-[#eab308]',
-    neutral: 'bg-slate-100 text-slate-700 border-slate-200',
+    caution: 'bg-amber-50 text-amber-800 border-amber-200',
+    neutral: 'bg-stone-100 text-stone-700 border-stone-200',
   };
 
   return (

@@ -287,7 +287,7 @@ export default function LoginPage() {
                     className="p-2 border border-[#e3ddef] rounded hover:border-[#B69D0C] hover:bg-[#f3effa] text-left cursor-pointer transition shadow-xs"
                   >
                     <span className="font-bold block text-[#190042]">Debasish Ghosh</span>
-                    <span className="text-stone-500 text-[11px]">Customer (Mother Rx) &rarr;</span>
+                    <span className="text-stone-500 text-xs">Customer (Mother Rx)</span>
                   </button>
                   <button
                     type="button"
@@ -295,10 +295,10 @@ export default function LoginPage() {
                       setLoading(true);
                       await quickLogin('9830044444');
                     }}
-                    className="p-2 border border-[#e3ddef] rounded hover:border-[#B69D0C] hover:bg-[#f3effa] text-left cursor-pointer transition shadow-xs"
+                    className="p-2.5 border border-stone-200 rounded-lg hover:border-[#B69D0C] hover:bg-stone-50 text-left cursor-pointer transition-colors duration-150"
                   >
-                    <span className="font-bold block text-[#190042]">Sunita Banerjee</span>
-                    <span className="text-[#B69D0C] font-semibold text-[11px]">Pharmacist (Queue) &rarr;</span>
+                    <span className="font-medium block text-stone-900">Sunita Banerjee</span>
+                    <span className="text-[#9c8609] font-medium text-xs">Pharmacist (Queue)</span>
                   </button>
                   <button
                     type="button"
@@ -306,10 +306,10 @@ export default function LoginPage() {
                       setLoading(true);
                       await quickLogin('9830066661');
                     }}
-                    className="p-2 border border-[#e3ddef] rounded hover:border-[#B69D0C] hover:bg-[#f3effa] text-left cursor-pointer transition shadow-xs"
+                    className="p-2.5 border border-stone-200 rounded-lg hover:border-[#B69D0C] hover:bg-stone-50 text-left cursor-pointer transition-colors duration-150"
                   >
-                    <span className="font-bold block text-[#190042]">Store Staff</span>
-                    <span className="text-stone-500 text-[11px]">Salt Lake Store &rarr;</span>
+                    <span className="font-medium block text-stone-900">Store Staff</span>
+                    <span className="text-stone-500 text-xs">Salt Lake Store</span>
                   </button>
                   <button
                     type="button"
@@ -317,10 +317,10 @@ export default function LoginPage() {
                       setLoading(true);
                       await quickLogin('9830099999');
                     }}
-                    className="p-2 border border-[#e3ddef] rounded hover:border-[#B69D0C] hover:bg-[#f3effa] text-left cursor-pointer transition shadow-xs"
+                    className="p-2.5 border border-stone-200 rounded-lg hover:border-[#B69D0C] hover:bg-stone-50 text-left cursor-pointer transition-colors duration-150"
                   >
-                    <span className="font-bold block text-[#190042]">Central Ops</span>
-                    <span className="text-purple-700 font-semibold text-[11px]">Administrator &rarr;</span>
+                    <span className="font-medium block text-stone-900">Central Ops</span>
+                    <span className="text-[#190042] font-medium text-xs">Administrator</span>
                   </button>
                 </div>
               </div>
@@ -357,7 +357,7 @@ export default function LoginPage() {
                   disabled
                   className="w-full px-3 py-2 bg-stone-100 border border-stone-300 rounded-md text-sm text-stone-500 cursor-not-allowed"
                 />
-                <span className="text-[11px] text-stone-500 block mt-0.5">
+                <span className="text-xs text-stone-500 block mt-1">
                   Pharmacist and store-staff accounts are restricted and admin-provisioned only.
                 </span>
               </div>
@@ -440,7 +440,7 @@ export default function LoginPage() {
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   placeholder={t('otpPlaceholder')}
-                  className="w-full px-4 py-3 text-center border border-[#e3ddef] rounded-md text-2xl font-mono tracking-widest text-[#190042] focus:ring-2 focus:ring-[#B69D0C] focus:outline-none"
+                  className="w-full px-4 py-3 text-center border border-stone-300 rounded-lg text-2xl font-mono tabular-nums tracking-[0.2em] text-stone-900 focus:ring-2 focus:ring-[#B69D0C] focus:outline-none"
                   autoFocus
                   required
                 />

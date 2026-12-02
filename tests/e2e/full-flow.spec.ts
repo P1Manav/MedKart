@@ -140,7 +140,7 @@ test.describe('MedKart Full Pharmacy Lifecycle Flow', () => {
     const approveLineBtn = pharmacistPage.locator('button:has-text("Approve Line")').first();
     if (await approveLineBtn.isVisible()) {
       await approveLineBtn.click();
-      await expect(pharmacistPage.locator('text=Approved ✓').first()).toBeVisible({ timeout: 10000 });
+      await expect(pharmacistPage.locator('text=Approved').first()).toBeVisible({ timeout: 10000 });
     }
 
     // Click Approve Order

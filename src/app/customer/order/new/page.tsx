@@ -4,6 +4,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { AlertTriangle, Ban, Check, Zap } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -441,10 +442,10 @@ export default function OrderBuilderPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-8 py-6">
       <div>
-        <span className="text-xs uppercase font-semibold text-stone-500 block">
-          Healthcare Commerce &bull; Reorder
+        <span className="text-xs font-medium text-stone-500 block">
+          Healthcare commerce · Reorder
         </span>
-        <h1 className="text-2xl font-bold text-stone-900 mt-0.5">
+        <h1 className="text-2xl font-semibold text-stone-900 mt-0.5">
           {t('reorderMedicines')}
         </h1>
         <p className="text-stone-600 text-sm mt-1">
@@ -478,7 +479,7 @@ export default function OrderBuilderPage() {
         >
           <span>Search Catalogue & Cart</span>
           {cart.length > 0 && (
-            <span className="bg-[#B69D0C] text-[#190042] text-[11px] font-black px-1.5 py-0.2 rounded-full">
+            <span className="bg-[#B69D0C] text-[#190042] text-xs font-semibold px-1.5 py-0.5 rounded-md tabular-nums">
               {cart.reduce((s, i) => s + i.quantity, 0)}
             </span>
           )}
@@ -560,9 +561,16 @@ export default function OrderBuilderPage() {
                         size="sm"
                         variant={item.canSellOnline ? 'primary' : 'outline'}
                         onClick={() => handleAddToCart(item)}
-                        className={!item.canSellOnline ? 'text-red-700 border-red-300 hover:bg-red-50' : ''}
+                        className={!item.canSellOnline ? 'text-red-700 border-red-300 hover:bg-red-50 gap-1.5' : ''}
                       >
-                        {item.canSellOnline ? 'Add to Order +' : 'Blocked Online ⛔'}
+                        {item.canSellOnline ? (
+                          'Add to Order +'
+                        ) : (
+                          <>
+                            <Ban className="w-3.5 h-3.5" strokeWidth={1.5} />
+                            Blocked Online
+                          </>
+                        )}
                       </Button>
                     </div>
                   ))}
@@ -571,18 +579,18 @@ export default function OrderBuilderPage() {
 
               {/* Selected Cart Items */}
               {cart.length > 0 && (
-                <div className="bg-white p-4 rounded-lg border border-teal-200 space-y-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-teal-900 block">
-                    Your Reorder Basket ({cart.length} item{cart.length === 1 ? '' : 's'}):
+                <div className="bg-white p-4 rounded-lg border border-stone-200 space-y-3">
+                  <span className="text-xs font-medium text-stone-700 block tabular-nums">
+                    Your reorder basket ({cart.length} item{cart.length === 1 ? '' : 's'})
                   </span>
                   <div className="divide-y divide-stone-100">
                     {cart.map((item) => (
                       <div key={item.product.id} className="py-2 flex items-center justify-between text-xs">
                         <div>
-                          <span className="font-semibold text-stone-900">
+                          <span className="font-medium text-stone-900">
                             {item.product.name} {item.product.strength}
                           </span>
-                          <Badge variant="h" className="ml-2 text-[10px]">
+                          <Badge variant="h" className="ml-2 text-xs">
                             {item.product.schedule}
                           </Badge>
                           <p className="text-stone-500">₹{item.product.price} each</p>
@@ -618,32 +626,38 @@ export default function OrderBuilderPage() {
 
                   {cart.some((i) => i.product.schedule !== 'OTC') ? (
                     <div className="p-3 bg-[#fcf8db] border border-[#B69D0C]/40 rounded-md text-xs space-y-2">
-                      <div className="flex items-center gap-1.5 font-bold text-[#7b6905]">
-                        <span>⚠️ Schedule H items in basket require a prescription.</span>
+                      <div className="flex items-center gap-1.5 font-medium text-[#7b6905]">
+                        <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                        <span>Schedule H items in basket require a prescription.</span>
                       </div>
                       {file ? (
-                        <p className="text-[#190042] font-semibold">✓ Prescription Attached: {file.name}</p>
+                        <p className="text-stone-900 font-medium inline-flex items-center gap-1.5">
+                          <Check className="w-4 h-4 text-emerald-700" strokeWidth={1.5} />
+                          Prescription Attached: {file.name}
+                        </p>
                       ) : (
                         <div className="flex items-center gap-2 pt-1">
                           <button
                             type="button"
                             onClick={() => handleUseSampleRx('/samples/sample_rx_metformin.png')}
-                            className="bg-[#190042] text-white px-2.5 py-1 rounded text-xs font-bold hover:bg-[#2a086b] cursor-pointer"
+                            className="bg-[#190042] text-white px-2.5 py-1 rounded text-xs font-medium hover:bg-[#2a086b] cursor-pointer inline-flex items-center gap-1.5"
                           >
-                            Attach Sample Prescription ⚡
+                            <Zap className="w-3.5 h-3.5" strokeWidth={1.5} />
+                            Attach Sample Prescription
                           </button>
-                          <span className="text-stone-500 text-[11px]">or switch to Upload tab</span>
+                          <span className="text-stone-500 text-xs">or switch to Upload tab</span>
                         </div>
                       )}
                     </div>
                   ) : (
-                    <div className="p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-md text-xs font-semibold">
-                      ✓ All items in basket are Over-The-Counter (OTC). No prescription required!
+                    <div className="p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-md text-xs font-medium flex items-center gap-1.5">
+                      <Check className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                      <span>All items in basket are Over-The-Counter (OTC). No prescription required.</span>
                     </div>
                   )}
 
-                  <p className="text-[11px] text-stone-500">
-                    * Final billed total will be confirmed upon pharmacist verification of your prescription.
+                  <p className="text-xs text-stone-500">
+                    Final billed total will be confirmed upon pharmacist verification of your prescription.
                   </p>
                 </div>
               )}
@@ -929,8 +943,8 @@ export default function OrderBuilderPage() {
                 />
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="block text-sm font-bold">Online Payment (Razorpay Sandbox — Test Mode)</span>
-                    <span className="text-[10px] bg-[#B69D0C] text-[#190042] px-1.5 py-0.5 rounded font-black uppercase tracking-wider">Default</span>
+                    <span className="block text-sm font-medium">Online Payment (Razorpay Sandbox — Test Mode)</span>
+                    <span className="text-xs bg-[#fcf8db] text-[#7b6905] border border-[#B69D0C]/40 px-1.5 py-0.5 rounded font-medium">Default</span>
                   </div>
                   <span className="block text-xs text-[#4a3e65] font-normal">Real sandbox gateway calls with HMAC signature verification (Zero real money charged)</span>
                 </div>
@@ -980,9 +994,9 @@ export default function OrderBuilderPage() {
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
                         <span className="block text-sm font-semibold">Real UPI Demo Transfer (Optional)</span>
-                        <span className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Manual Confirm</span>
+                        <span className="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-medium">Manual Confirm</span>
                         {paymentConfig.directUpi.maxAmountInr && cartTotal > paymentConfig.directUpi.maxAmountInr && (
-                          <span className="text-[10px] bg-red-100 text-red-800 px-1.5 py-0.5 rounded font-semibold">
+                          <span className="text-xs bg-red-100 text-red-800 px-1.5 py-0.5 rounded font-medium tabular-nums">
                             Capped at ₹{paymentConfig.directUpi.maxAmountInr}
                           </span>
                         )}
@@ -1035,9 +1049,9 @@ export default function OrderBuilderPage() {
           isLoading={loading}
           disabled={cart.length === 0 && !file}
           size="lg"
-          className="w-full text-lg font-black shadow-md border border-[#9c8609]"
+          className="w-full"
         >
-          {tc('submit')} &rarr;
+          {tc('submit')}
         </Button>
       </form>
 

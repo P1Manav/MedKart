@@ -56,13 +56,16 @@
   --color-danger-500: #b91c1c;
   --color-danger-600: #991b1b;
 
-  /* Surfaces & High-Contrast Typography (Single Unified Theme) */
-  --color-surface: #f9f8fc;
+  /* Surfaces & Neutral Clinical Typography */
+  --color-surface: #fafaf9;
   --color-surface-raised: #ffffff;
-  --color-text-primary: #190042;
-  --color-text-secondary: #4a3e65;
-  --color-text-muted: #796e94;
-  --color-border: #e3ddef;
+  --color-text-primary: #1c1917;
+  --color-text-secondary: #57534e;
+  --color-text-muted: #78716c;
+  --color-border: #e7e5e4;
+
+  /* ─── Motion ──────────────────────────────── */
+  --ease-out-clinical: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ─── Typography ──────────────────────────── */
   --font-sans: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, sans-serif;

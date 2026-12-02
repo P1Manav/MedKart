@@ -21,31 +21,31 @@ export const Timeline: React.FC<TimelineProps> = ({ steps, className = '' }) => 
       {steps.map((step, idx) => {
         const dotStyles = {
           completed: 'bg-[#190042] border-[#190042] text-white',
-          current: 'bg-[#B69D0C] border-[#9c8609] ring-4 ring-[#fcf8db] text-[#190042]',
-          upcoming: 'bg-white border-[#e3ddef] text-[#796e94]',
+          current: 'bg-[#B69D0C] border-[#9c8609] text-[#190042]',
+          upcoming: 'bg-white border-stone-300 text-stone-400',
           failed: 'bg-red-600 border-red-600 text-white',
-          on_hold: 'bg-[#B69D0C] border-[#B69D0C] text-white',
+          on_hold: 'bg-amber-600 border-amber-600 text-white',
         };
 
         return (
           <div key={idx} className="relative group">
             {/* Dot marker */}
             <div
-              className={`absolute -left-[31px] top-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all ${
+              className={`absolute -left-[31px] top-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center transition-colors duration-150 ${
                 dotStyles[step.state]
               }`}
             />
             <div>
               <div className="flex items-baseline justify-between gap-4">
                 <h4
-                  className={`text-base font-semibold ${
+                  className={`text-base font-medium ${
                     step.state === 'upcoming' ? 'text-stone-400' : 'text-stone-900'
                   }`}
                 >
                   {step.title}
                 </h4>
                 {step.timestamp && (
-                  <span className="text-xs text-stone-500">{step.timestamp}</span>
+                  <span className="text-xs text-stone-500 tabular-nums">{step.timestamp}</span>
                 )}
               </div>
               {step.description && (

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import useSWR from 'swr';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { Check } from 'lucide-react';
 
 const fetcher = async (url: string) => {
   const res = await fetch(url);
@@ -275,7 +276,7 @@ export default function OrderTrackingPage({
         <Card className="border-amber-300 bg-amber-50">
           <CardHeader>
             <CardTitle className="text-amber-900 flex items-center gap-2 text-lg">
-              <span className="w-3 h-3 rounded-full bg-amber-600 animate-pulse"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
               Action Required: Prescription Re-upload Requested
             </CardTitle>
           </CardHeader>
@@ -345,7 +346,7 @@ export default function OrderTrackingPage({
                   <span className="font-semibold text-stone-900">
                     ₹{line.unitPrice ? line.unitPrice * line.quantity : '—'}
                   </span>
-                  <Badge variant={line.lineStatus === 'APPROVED' ? 'success' : line.lineStatus === 'REJECTED' ? 'blocked' : 'default'} className="block mt-1 text-[10px]">
+                  <Badge variant={line.lineStatus === 'APPROVED' ? 'success' : line.lineStatus === 'REJECTED' ? 'blocked' : 'default'} className="block mt-1 text-xs">
                     {line.lineStatus}
                   </Badge>
                 </div>
@@ -359,9 +360,9 @@ export default function OrderTrackingPage({
               0
             );
             return (
-              <div className="pt-4 mt-3 border-t border-[#e3ddef] flex justify-between items-center text-sm">
-                <span className="font-bold text-[#190042]">Total Order Amount:</span>
-                <span className="font-black text-lg text-[#190042]">
+              <div className="pt-4 mt-3 border-t border-stone-200 flex justify-between items-center text-sm">
+                <span className="font-medium text-stone-700">Total Order Amount</span>
+                <span className="font-semibold text-lg text-stone-900 tabular-nums">
                   {orderTotal > 0 ? `₹${orderTotal}` : 'Awaiting pharmacist verification'}
                 </span>
               </div>
@@ -371,9 +372,9 @@ export default function OrderTrackingPage({
       </Card>
 
       {/* ─── PRESCRIPTION IMAGE PREVIEW ────────────────────── */}
-      <Card className="border-[#e3ddef] shadow-xs">
+      <Card>
         <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-base font-black text-[#190042]">
+          <CardTitle className="text-base font-semibold text-stone-900">
             {order.prescriptionStatus && order.prescriptionStatus !== 'NOT_REQUIRED'
               ? 'Uploaded Prescription'
               : 'Prescription Status'}
@@ -391,8 +392,8 @@ export default function OrderTrackingPage({
         </CardHeader>
         <CardContent>
           {!order.prescriptionStatus || order.prescriptionStatus === 'NOT_REQUIRED' ? (
-            <div className="bg-[#f3effa] rounded-lg p-4 text-xs text-[#190042] flex items-center gap-2 border border-[#190042]/10">
-              <span className="text-emerald-600 font-bold text-base">✓</span>
+            <div className="bg-stone-50 rounded-lg p-4 text-xs text-stone-700 flex items-center gap-2 border border-stone-200">
+              <Check className="w-4 h-4 text-emerald-700 shrink-0" strokeWidth={1.5} />
               <span>Over-the-Counter medicines only — no doctor&apos;s prescription required for this order.</span>
             </div>
           ) : imageLoading ? (
@@ -426,16 +427,16 @@ export default function OrderTrackingPage({
       </Card>
 
       {/* ─── DELIVERY & STORE DETAILS ────────────────────────── */}
-      <Card className="border-[#e3ddef] shadow-xs">
+      <Card>
         <CardContent className="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
           <div>
-            <span className="font-bold text-[#796e94] text-xs uppercase block">{t('deliveryAddress')}</span>
-            <p className="mt-1 text-[#190042] font-medium">{order.addressText || 'Kolkata, West Bengal'}</p>
+            <span className="font-medium text-stone-500 text-xs block">{t('deliveryAddress')}</span>
+            <p className="mt-1 text-stone-900 font-medium">{order.addressText || 'Kolkata, West Bengal'}</p>
           </div>
           <div>
-            <span className="font-bold text-[#796e94] text-xs uppercase block">Assigned Fulfillment Store</span>
-            <p className="mt-1 font-black text-[#190042]">{order.store?.name || 'Nearest Stocked Store'}</p>
-            <p className="text-xs text-[#796e94]">{order.store?.address}</p>
+            <span className="font-medium text-stone-500 text-xs block">Assigned fulfillment store</span>
+            <p className="mt-1 font-semibold text-stone-900">{order.store?.name || 'Nearest Stocked Store'}</p>
+            <p className="text-xs text-stone-500">{order.store?.address}</p>
           </div>
         </CardContent>
       </Card>

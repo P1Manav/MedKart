@@ -5,6 +5,7 @@ import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { AlertTriangle, Ban, Check, PenLine, X } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -561,10 +562,11 @@ export default function PharmacistReviewPage({
             <CardContent className="py-3 px-4 flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                    upiVerified ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-200 text-amber-950'
+                  <span className={`text-xs font-medium px-2 py-0.5 rounded inline-flex items-center gap-1 ${
+                    upiVerified ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-950'
                   }`}>
-                    {upiVerified ? '✓ Payment Verified' : 'Direct UPI: Payment Pending Verification'}
+                    {upiVerified && <Check className="w-3 h-3" strokeWidth={1.5} />}
+                    {upiVerified ? 'Payment Verified' : 'Direct UPI: Payment Pending Verification'}
                   </span>
                   <span className="text-xs font-mono text-stone-600">Payee VPA: Configured in UPI_PAYEE_VPA</span>
                 </div>
@@ -602,8 +604,9 @@ export default function PharmacistReviewPage({
 
       {/* Red Expiration Warning Banner (P0-10) */}
       {isPrescriptionExpired() && (
-        <div className="p-3 bg-red-100 border border-red-300 text-red-900 text-sm rounded-md font-semibold flex items-center gap-2">
-          <span>⚠️ Prescription expired on {getExpirationDateString()}. Cannot approve.</span>
+        <div className="p-3 bg-red-50 border border-red-200 text-red-900 text-sm rounded-lg font-medium flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-red-700 shrink-0" strokeWidth={1.5} />
+          <span>Prescription expired on {getExpirationDateString()}. Cannot approve.</span>
         </div>
       )}
 
@@ -645,9 +648,9 @@ export default function PharmacistReviewPage({
         <div className={`lg:col-span-6 ${activeTab === 'IMAGE' ? 'block' : 'hidden lg:block'}`}>
           <Card className="h-full flex flex-col shadow-xs border-[#e3ddef]">
             <CardHeader className="py-3 px-4 flex flex-row items-center justify-between border-b border-[#e3ddef] flex-wrap gap-2">
-              <CardTitle className="text-sm font-black text-[#190042] flex items-center gap-2">
+              <CardTitle className="text-sm font-semibold text-stone-900 flex items-center gap-2">
                 <span>{t('prescriptionViewer')}</span>
-                <span className="text-[10px] bg-[#fcf8db] text-[#7b6905] px-1.5 py-0.5 rounded font-mono border border-[#B69D0C]/40">
+                <span className="text-xs bg-[#fcf8db] text-[#7b6905] px-1.5 py-0.5 rounded font-mono border border-[#B69D0C]/40">
                   AES-256 Decrypted
                 </span>
                 <a
@@ -783,8 +786,8 @@ export default function PharmacistReviewPage({
             {order.lines.length === 0 ? (
               <Card className="border-amber-300 bg-amber-50/70 shadow-xs">
                 <CardContent className="p-6 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-900 mx-auto flex items-center justify-center font-bold text-xl border border-amber-300">
-                    ✍️
+                  <div className="w-11 h-11 rounded-lg bg-amber-100 text-amber-900 mx-auto flex items-center justify-center border border-amber-300">
+                    <PenLine className="w-5 h-5" strokeWidth={1.5} />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-amber-950">
@@ -826,7 +829,7 @@ export default function PharmacistReviewPage({
               return (
                 <Card
                   key={line.id}
-                  className={`border transition-all ${
+                  className={`border transition-colors duration-150 ${
                     isApproved
                       ? 'border-emerald-300 bg-emerald-50/20'
                       : isBlocked
@@ -1013,8 +1016,16 @@ export default function PharmacistReviewPage({
                                 size="sm"
                                 onClick={() => handleApproveLine(line.id, isH1)}
                                 disabled={isApproved}
+                                className="gap-1.5"
                               >
-                                {isApproved ? 'Approved ✓' : 'Approve Line'}
+                                {isApproved ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
+                                    Approved
+                                  </>
+                                ) : (
+                                  'Approve Line'
+                                )}
                               </Button>
                               <Button
                                 size="sm"
@@ -1023,7 +1034,7 @@ export default function PharmacistReviewPage({
                                 className="text-stone-400 hover:text-red-700 hover:bg-red-50 text-xs px-2"
                                 title="Remove line from order"
                               >
-                                ✕
+                                <X className="w-3.5 h-3.5" strokeWidth={1.5} />
                               </Button>
                             </>
                           )}
@@ -1123,16 +1134,22 @@ export default function PharmacistReviewPage({
                               {p.schedule}
                             </Badge>
                           </div>
-                          <span className="text-[11px] text-stone-500">
-                            {p.packSize || 'Standard Pack'} • ₹{p.price}
+                          <span className="text-xs text-stone-500 tabular-nums">
+                            {p.packSize || 'Standard Pack'} · ₹{p.price}
                           </span>
                         </div>
                         {isBlocked ? (
-                          <span className="text-red-700 font-bold text-[11px]">Blocked Online ⛔</span>
+                          <span className="text-red-700 font-medium text-xs inline-flex items-center gap-1">
+                            <Ban className="w-3.5 h-3.5" strokeWidth={1.5} />
+                            Blocked Online
+                          </span>
                         ) : isSelected ? (
-                          <span className="text-teal-700 font-bold">Selected ✓</span>
+                          <span className="text-teal-700 font-medium text-xs inline-flex items-center gap-1">
+                            <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
+                            Selected
+                          </span>
                         ) : (
-                          <span className="text-stone-400 text-[11px]">Select</span>
+                          <span className="text-stone-400 text-xs">Select</span>
                         )}
                       </div>
                     );
@@ -1162,7 +1179,14 @@ export default function PharmacistReviewPage({
                   onClick={handleAddLine}
                   className="font-bold shadow-xs"
                 >
-                  {addingLine ? 'Adding...' : 'Add & Approve Line ✓'}
+                  {addingLine ? (
+                    'Adding...'
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      Add & Approve Line
+                    </span>
+                  )}
                 </Button>
               </div>
             </CardContent>

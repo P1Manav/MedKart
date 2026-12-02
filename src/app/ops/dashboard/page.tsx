@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import { Check, Zap } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -255,9 +256,10 @@ export default function OpsDashboardPage() {
             size="sm"
             onClick={handleRunReminders}
             isLoading={runningReminders}
-            className="shadow-sm"
+            className="gap-1.5"
           >
-            {t('runReminders')} ⚡
+            <Zap className="w-3.5 h-3.5" strokeWidth={1.5} />
+            {t('runReminders')}
           </Button>
         </div>
       </div>
@@ -286,31 +288,31 @@ export default function OpsDashboardPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="p-4">
-            <span className="text-xs uppercase font-bold text-stone-500">{t('activeStores')}</span>
-            <p className="text-3xl font-extrabold text-stone-900 mt-1">
+          <Card className="p-5">
+            <span className="text-xs font-medium text-stone-500">{t('activeStores')}</span>
+            <p className="text-3xl font-semibold text-stone-900 mt-1 tabular-nums">
               {metrics?.activeStoresCount ?? 0}
             </p>
             <span className="text-xs text-stone-500">Kolkata & Howrah Network</span>
           </Card>
 
-          <Card className="p-4">
-            <span className="text-xs uppercase font-bold text-stone-500">{t('medianSla')}</span>
-            <p className="text-3xl font-extrabold text-teal-700 mt-1">
+          <Card className="p-5">
+            <span className="text-xs font-medium text-stone-500">{t('medianSla')}</span>
+            <p className="text-3xl font-semibold text-teal-700 mt-1 tabular-nums">
               {metrics?.medianVerificationMinutes !== null && metrics?.medianVerificationMinutes !== undefined
                 ? `${metrics.medianVerificationMinutes} min`
                 : 'N/A'}
             </p>
-            <span className="text-xs text-stone-500 font-medium">
+            <span className="text-xs text-stone-500 font-normal">
               {metrics?.medianVerificationMinutes !== null && metrics?.medianVerificationMinutes !== undefined
                 ? 'Computed from audit log'
                 : 'No audit records yet'}
             </span>
           </Card>
 
-          <Card className="p-4">
-            <span className="text-xs uppercase font-bold text-stone-500">{t('rejectionRate')}</span>
-            <p className="text-3xl font-extrabold text-stone-900 mt-1">
+          <Card className="p-5">
+            <span className="text-xs font-medium text-stone-500">{t('rejectionRate')}</span>
+            <p className="text-3xl font-semibold text-stone-900 mt-1 tabular-nums">
               {metrics?.rejectionRate !== null && metrics?.rejectionRate !== undefined
                 ? `${metrics.rejectionRate}%`
                 : 'N/A'}
@@ -322,12 +324,12 @@ export default function OpsDashboardPage() {
             </span>
           </Card>
 
-          <Card className="p-4">
-            <span className="text-xs uppercase font-bold text-stone-500">{t('blockedItems')}</span>
-            <p className="text-3xl font-extrabold text-red-700 mt-1">
+          <Card className="p-5">
+            <span className="text-xs font-medium text-stone-500">{t('blockedItems')}</span>
+            <p className="text-3xl font-semibold text-red-700 mt-1 tabular-nums">
               {metrics?.blockedItemsCount ?? 0}
               {metrics?.blockedItemsRate !== null && metrics?.blockedItemsRate !== undefined && (
-                <span className="text-sm font-semibold text-stone-500 ml-2">
+                <span className="text-sm font-medium text-stone-500 ml-2 tabular-nums">
                   ({metrics.blockedItemsRate}%)
                 </span>
               )}
@@ -353,18 +355,18 @@ export default function OpsDashboardPage() {
           {metrics && metrics.ordersByStore && metrics.ordersByStore.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
               {metrics.ordersByStore.map((store) => (
-                <div key={store.storeId} className="p-3 bg-stone-50 rounded border border-stone-200">
-                  <span className="font-bold text-stone-800 block">{store.storeName}</span>
-                  <span className="text-2xl font-extrabold text-teal-900 block mt-1">
+                <div key={store.storeId} className="p-3 bg-stone-50 rounded-lg border border-stone-200">
+                  <span className="font-medium text-stone-800 block">{store.storeName}</span>
+                  <span className="text-2xl font-semibold text-stone-900 block mt-1 tabular-nums">
                     {store.orderCount} order{store.orderCount === 1 ? '' : 's'}
                   </span>
                   <span className="text-xs text-stone-500">{store.address || 'Kolkata'}</span>
                 </div>
               ))}
               {metrics.unassignedOrdersCount ? (
-                <div className="p-3 bg-amber-50 rounded border border-amber-300">
-                  <span className="font-bold text-amber-900 block">Pending Store Assignment</span>
-                  <span className="text-2xl font-extrabold text-amber-900 block mt-1">
+                <div className="p-3 bg-amber-50 rounded-lg border border-amber-200">
+                  <span className="font-medium text-amber-900 block">Pending Store Assignment</span>
+                  <span className="text-2xl font-semibold text-amber-900 block mt-1 tabular-nums">
                     {metrics.unassignedOrdersCount} order{metrics.unassignedOrdersCount === 1 ? '' : 's'}
                   </span>
                   <span className="text-xs text-amber-700">Requires manual pharmacist/ops store routing</span>
@@ -531,7 +533,10 @@ export default function OpsDashboardPage() {
                 <span className="text-emerald-800">Valid Rows: {csvResult.validCount}</span>
                 <span className="text-red-700">Errors: {csvResult.errorCount}</span>
                 {csvResult.committed && (
-                  <Badge variant="success">All-or-Nothing Committed Successfully ✓</Badge>
+                  <Badge variant="success" className="gap-1">
+                    <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    All-or-Nothing Committed Successfully
+                  </Badge>
                 )}
               </div>
               {csvResult.errors && csvResult.errors.length > 0 && (
@@ -588,11 +593,11 @@ export default function OpsDashboardPage() {
                         {ord.displayId}
                       </td>
                       <td className="p-2.5">
-                        <span className="font-semibold block">{ord.customerName}</span>
-                        <span className="text-[#796e94] text-[10px]">{ord.customerPhone}</span>
+                        <span className="font-medium block">{ord.customerName}</span>
+                        <span className="text-stone-500 text-xs tabular-nums">{ord.customerPhone}</span>
                       </td>
                       <td className="p-2.5">
-                        <Badge variant="default" className="text-[10px]">{ord.paymentMethod}</Badge>
+                        <Badge variant="default" className="text-xs">{ord.paymentMethod}</Badge>
                       </td>
                       <td className="p-2.5 max-w-xs text-[#4a3e65] truncate">
                         {ord.reason}
@@ -662,14 +667,14 @@ export default function OpsDashboardPage() {
                         {new Date(msg.createdAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                       </td>
                       <td className="p-2.5">
-                        <Badge variant={msg.channel === 'WHATSAPP' ? 'h' : 'default'} className="text-[10px]">
+                        <Badge variant={msg.channel === 'WHATSAPP' ? 'h' : 'default'} className="text-xs">
                           {msg.channel}
                         </Badge>
                       </td>
                       <td className="p-2.5 font-medium text-stone-900">{msg.recipient}</td>
                       <td className="p-2.5 text-stone-700 max-w-md truncate">{msg.content}</td>
                       <td className="p-2.5 text-center">
-                        <Badge variant="success" className="text-[10px]">
+                        <Badge variant="success" className="text-xs">
                           {msg.status}
                         </Badge>
                       </td>

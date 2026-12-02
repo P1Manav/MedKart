@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { Check, ShieldCheck } from 'lucide-react';
 import { useSession } from '@/components/providers/session-provider';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -178,21 +179,21 @@ export default function CustomerHomePage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8 py-4">
       {/* Role Notice Card */}
-      <div className="bg-[#f3effa] border border-[#190042]/20 rounded-lg p-3.5 text-xs text-[#190042] flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+      <div className="bg-stone-100/80 border border-stone-200 rounded-lg p-3.5 text-xs text-stone-700 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#B69D0C]"></span>
           <span>
-            <strong>Account Role:</strong> Registered as Customer. For Pharmacist verification queue, Store staff packing, or Ops dashboard privileges, please contact the founder or administrator.
+            <strong className="font-medium text-stone-900">Account role:</strong> Registered as Customer. For Pharmacist verification queue, Store staff packing, or Ops dashboard privileges, please contact the administrator.
           </span>
         </div>
-        <span className="text-[#190042] font-bold text-[11px] bg-[#B69D0C]/20 border border-[#B69D0C]/40 px-2 py-0.5 rounded">MedKart Network</span>
+        <span className="text-stone-700 font-medium text-xs bg-white border border-stone-200 px-2 py-0.5 rounded-md">MedKart Network</span>
       </div>
 
       {/* ─── 1. FAMILY PROFILE SWITCHER ───────────────────────── */}
-      <div className="bg-white p-4 rounded-lg border border-[#e3ddef] space-y-3 shadow-xs">
+      <div className="bg-white p-4 rounded-xl border border-stone-200 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="text-xs uppercase font-bold text-[#796e94] block">
+            <span className="text-xs font-medium text-stone-500 block">
               {t('profileFor')}
             </span>
             {isEditingName ? (
@@ -217,7 +218,7 @@ export default function CustomerHomePage() {
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <h2 className="text-lg font-black text-[#190042]">
+                <h2 className="text-lg font-semibold text-stone-900">
                   {userName ? `${userName}’s Family` : 'My Family'}
                 </h2>
                 <button
@@ -316,35 +317,31 @@ export default function CustomerHomePage() {
         )}
       </div>
 
-      {/* ─── 2. VERY LARGE PROMINENT REORDER BUTTON (SPEC REQUIREMENT) ─── */}
-      <div className="bg-gradient-to-b from-[#f3effa] to-white border-2 border-[#190042]/25 rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-sm">
-        <div className="max-w-xl mx-auto space-y-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#fcf8db] text-[#7b6905] border border-[#B69D0C]/40">
-            <span className="w-2 h-2 rounded-full bg-[#B69D0C]"></span>
-            Monthly Medicine Refill
+      {/* ─── 2. PROMINENT REORDER ACTION ─── */}
+      <div className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 space-y-4">
+        <div className="max-w-2xl space-y-2">
+          <span className="text-xs font-medium text-[#9c8609] block">
+            Monthly medicine refill
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#190042] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-stone-900 tracking-tight">
             {t('homeTitle')}
           </h1>
-          <p className="text-[#4a3e65] text-base leading-relaxed">
+          <p className="text-stone-600 text-base leading-relaxed">
             {t('pharmacistCheckNotice')}
           </p>
         </div>
 
-        <div className="pt-2">
+        <div className="pt-1 flex flex-wrap items-center gap-4">
           <Link href="/customer/order/new">
-            <Button variant="gold" size="xl" className="w-full sm:w-auto px-12 py-5 text-xl font-black shadow-md border-2 border-[#9c8609]">
+            <Button variant="gold" size="xl" className="w-full sm:w-auto px-10">
               {t('reorderButton')}
             </Button>
           </Link>
+          <p className="text-xs text-stone-500 flex items-center gap-1.5 font-normal">
+            <ShieldCheck className="w-4 h-4 text-[#9c8609]" strokeWidth={1.5} />
+            {t('pharmacistCheckNotice')}
+          </p>
         </div>
-
-        <p className="text-xs text-[#796e94] pt-2 flex items-center justify-center gap-2 font-medium">
-          <svg className="w-4 h-4 text-[#B69D0C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-          {t('pharmacistCheckNotice')}
-        </p>
       </div>
 
       {/* ─── 3. REFILL REMINDERS SECTION ───────────────────────── */}
@@ -488,9 +485,9 @@ export default function CustomerHomePage() {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-base font-bold text-stone-900 flex items-center gap-2">
+              <CardTitle className="text-base font-semibold text-stone-900 flex items-center gap-2">
                 <span>Simulated SMS & WhatsApp Notifications</span>
-                <span className="text-[10px] bg-teal-100 text-teal-800 font-semibold px-2 py-0.5 rounded">
+                <span className="text-xs bg-stone-100 text-stone-700 font-medium px-2 py-0.5 rounded-md border border-stone-200">
                   Mock Dispatch Outbox
                 </span>
               </CardTitle>
@@ -518,15 +515,15 @@ export default function CustomerHomePage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                        className={`px-1.5 py-0.5 rounded text-xs font-medium ${
                           msg.channel === 'WHATSAPP'
-                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                            : 'bg-blue-100 text-blue-800 border border-blue-300'
+                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                            : 'bg-stone-100 text-stone-700 border border-stone-200'
                         }`}
                       >
                         {msg.channel === 'WHATSAPP' ? 'WhatsApp' : 'SMS'}
                       </span>
-                      <span className="text-[10px] text-stone-400 font-mono">
+                      <span className="text-xs text-stone-400 font-mono tabular-nums">
                         {new Date(msg.createdAt).toLocaleTimeString('en-IN', {
                           hour: '2-digit',
                           minute: '2-digit',
@@ -534,7 +531,10 @@ export default function CustomerHomePage() {
                         })}
                       </span>
                     </div>
-                    <span className="text-[10px] text-emerald-700 font-medium">✓ Delivered (Mock)</span>
+                    <span className="text-xs text-emerald-700 font-medium inline-flex items-center gap-1">
+                      <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      Delivered (Mock)
+                    </span>
                   </div>
                   <p className="text-stone-800 text-xs font-mono bg-white p-2 rounded border border-stone-200">
                     {msg.content}

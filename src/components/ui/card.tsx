@@ -8,7 +8,7 @@ export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => {
   return (
     <div
-      className={`bg-white rounded-lg border border-[#e3ddef] shadow-xs p-6 text-[#190042] transition-shadow hover:shadow-sm ${className}`}
+      className={`bg-white rounded-xl border border-stone-200/90 shadow-2xs p-6 text-stone-900 transition-colors duration-150 ${className}`}
       {...props}
     >
       {children}
@@ -30,7 +30,7 @@ export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({
   ...props
 }) => {
   return (
-    <h3 className={`text-xl font-bold text-[#190042] tracking-tight ${className}`} {...props}>
+    <h3 className={`text-lg font-semibold text-stone-900 tracking-tight ${className}`} {...props}>
       {children}
     </h3>
   );
@@ -42,7 +42,7 @@ export const CardDescription: React.FC<React.HTMLAttributes<HTMLParagraphElement
   ...props
 }) => {
   return (
-    <p className={`text-sm text-[#4a3e65] mt-1 ${className}`} {...props}>
+    <p className={`text-sm text-stone-600 mt-1 ${className}`} {...props}>
       {children}
     </p>
   );
@@ -62,7 +62,7 @@ export const CardFooter: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
   ...props
 }) => {
   return (
-    <div className={`mt-6 pt-4 border-t border-[#e3ddef] flex items-center justify-between ${className}`} {...props}>
+    <div className={`mt-6 pt-4 border-t border-stone-200 flex items-center justify-between ${className}`} {...props}>
       {children}
     </div>
   );

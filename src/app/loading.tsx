@@ -4,19 +4,19 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function RootLoading() {
   return (
-    <div className="w-full max-w-4xl mx-auto py-8 px-4 space-y-6 animate-pulse" aria-busy="true" aria-label="Loading page content">
+    <div className="w-full max-w-4xl mx-auto py-8 px-4 space-y-6" aria-busy="true" aria-label="Loading page content">
       {/* Header bar skeleton */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#e3ddef]">
+      <div className="flex items-center justify-between pb-4 border-b border-stone-200">
         <div className="space-y-2">
-          <Skeleton className="h-8 w-48 bg-[#e2d9f3] rounded-md" />
-          <Skeleton className="h-4 w-72 bg-[#f3effa] rounded" />
+          <Skeleton className="h-8 w-48 rounded-md" />
+          <Skeleton className="h-4 w-72 rounded" />
         </div>
-        <Skeleton className="h-10 w-28 bg-[#fcf8db] rounded-lg" />
+        <Skeleton className="h-10 w-28 rounded-lg" />
       </div>
 
       {/* Content cards skeletons */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-6 bg-white border border-[#e3ddef] rounded-xl space-y-4 shadow-xs">
+        <div className="p-6 bg-white border border-stone-200 rounded-xl space-y-4">
           <Skeleton className="h-5 w-24 bg-[#e2d9f3] rounded" />
           <Skeleton className="h-10 w-full bg-[#f3effa] rounded" />
           <Skeleton className="h-4 w-36 bg-[#f3effa] rounded" />

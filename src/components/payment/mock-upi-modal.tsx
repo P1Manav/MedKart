@@ -82,9 +82,9 @@ export const MockUpiModal: React.FC<MockUpiModalProps> = ({
     <div className="fixed inset-0 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
       <Card className="max-w-md w-full bg-white shadow-2xl border-stone-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Test Mode Banner */}
-        <div className="bg-amber-500 text-amber-950 text-xs font-bold py-1.5 px-4 text-center tracking-wide uppercase flex items-center justify-center gap-2 border-b border-amber-600">
-          <span className="w-2 h-2 rounded-full bg-amber-900 animate-ping"></span>
-          TEST MODE — {gatewayName}, no real money
+        <div className="bg-amber-500 text-amber-950 text-xs font-medium py-1.5 px-4 text-center flex items-center justify-center gap-2 border-b border-amber-600">
+          <span className="w-2 h-2 rounded-full bg-amber-900"></span>
+          Test mode — {gatewayName}, no real money
         </div>
 
         <CardHeader className="bg-stone-50 border-b border-stone-200 pb-4">
@@ -102,7 +102,7 @@ export const MockUpiModal: React.FC<MockUpiModalProps> = ({
             </div>
             <div className="text-right">
               <span className="text-xs text-stone-500 block">Amount to Pay</span>
-              <span className="text-xl font-extrabold text-teal-900">
+              <span className="text-xl font-semibold text-teal-900 tabular-nums">
                 ₹{amount.toFixed(2)}
               </span>
             </div>
@@ -145,7 +145,7 @@ export const MockUpiModal: React.FC<MockUpiModalProps> = ({
                 <rect x="70" y="70" width="16" height="16" />
               </svg>
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <span className="bg-[#B69D0C] text-[#190042] text-[9px] font-black px-1.5 py-0.5 rounded shadow">
+                <span className="bg-[#B69D0C] text-[#190042] text-xs font-semibold px-1.5 py-0.5 rounded">
                   MOCK QR
                 </span>
               </div>
@@ -180,14 +180,14 @@ export const MockUpiModal: React.FC<MockUpiModalProps> = ({
             )}
 
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11px] text-stone-500">Quick Test VPAs:</span>
+              <span className="text-xs text-stone-500">Quick Test VPAs:</span>
               <button
                 type="button"
                 onClick={() => {
                   setVpa('customer@upi');
                   setVpaError(null);
                 }}
-                className="text-[11px] bg-stone-100 hover:bg-stone-200 text-stone-700 px-2 py-0.5 rounded border border-stone-300 cursor-pointer"
+                className="text-xs bg-stone-100 hover:bg-stone-200 text-stone-700 px-2 py-0.5 rounded border border-stone-300 cursor-pointer"
               >
                 customer@upi
               </button>
@@ -197,7 +197,7 @@ export const MockUpiModal: React.FC<MockUpiModalProps> = ({
                   setVpa('debasish@okhdfcbank');
                   setVpaError(null);
                 }}
-                className="text-[11px] bg-stone-100 hover:bg-stone-200 text-stone-700 px-2 py-0.5 rounded border border-stone-300 cursor-pointer"
+                className="text-xs bg-stone-100 hover:bg-stone-200 text-stone-700 px-2 py-0.5 rounded border border-stone-300 cursor-pointer"
               >
                 debasish@okhdfcbank
               </button>
@@ -207,7 +207,7 @@ export const MockUpiModal: React.FC<MockUpiModalProps> = ({
                   setVpa('anjali.ghosh@icici');
                   setVpaError(null);
                 }}
-                className="text-[11px] bg-stone-100 hover:bg-stone-200 text-stone-700 px-2 py-0.5 rounded border border-stone-300 cursor-pointer"
+                className="text-xs bg-stone-100 hover:bg-stone-200 text-stone-700 px-2 py-0.5 rounded border border-stone-300 cursor-pointer"
               >
                 anjali.ghosh@icici
               </button>
@@ -219,7 +219,7 @@ export const MockUpiModal: React.FC<MockUpiModalProps> = ({
             <Button
               type="button"
               variant="gold"
-              className="w-full text-[#190042] font-black py-2.5 shadow-md flex items-center justify-center gap-2"
+              className="w-full text-[#190042] font-semibold py-2.5 flex items-center justify-center gap-2 tabular-nums"
               onClick={handleSimulateSuccess}
               isLoading={simulating}
             >

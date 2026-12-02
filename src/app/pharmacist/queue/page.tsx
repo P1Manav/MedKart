@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import useSWR from 'swr';
 import { useTranslations } from 'next-intl';
+import { AlertTriangle, RefreshCw } from 'lucide-react';
 
 const fetcher = async (url: string) => {
   const res = await fetch(url);
@@ -77,10 +78,10 @@ export default function PharmacistQueuePage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-stone-900">
+            <h1 className="text-2xl font-semibold text-stone-900">
               {t('queueTitle')}
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#fcf8db] text-[#7b6905] border border-[#B69D0C]">
+            <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#fcf8db] text-[#7b6905] border border-[#B69D0C]/50 tabular-nums">
               {waitingCount} Pending Review
             </span>
           </div>
@@ -127,7 +128,7 @@ export default function PharmacistQueuePage() {
             className="px-2.5 py-1.5 rounded-md font-semibold text-xs border border-[#B69D0C]/40 bg-white text-[#190042] hover:bg-[#f3effa] cursor-pointer flex items-center gap-1 shadow-xs ml-1"
             title="Refresh Queue"
           >
-            <span className={queueLoading ? 'animate-spin inline-block' : 'inline-block'}>↻</span> Refresh
+            <RefreshCw className={`w-3.5 h-3.5 ${queueLoading ? 'animate-spin' : ''}`} strokeWidth={1.5} /> Refresh
           </button>
         </div>
       </div>
@@ -161,7 +162,7 @@ export default function PharmacistQueuePage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-stone-200 text-xs uppercase font-semibold text-stone-500 bg-stone-50/50">
+                  <tr className="border-b border-stone-200 text-xs font-medium text-stone-500 bg-stone-50/50">
                     <th className="py-3 px-4">Order / Waiting SLA</th>
                     <th className="py-3 px-4">Patient / Caregiver</th>
                     <th className="py-3 px-4">Prescribed Items</th>
@@ -180,19 +181,20 @@ export default function PharmacistQueuePage() {
                         <td className="py-4 px-4">
                           <div className="font-bold text-stone-900">{ord.displayId}</div>
                           {ord.routingIssue && (
-                            <Badge variant="caution" className="text-[10px] bg-amber-100 text-amber-900 border-amber-300 block w-fit mt-1">
-                              ⚠ Routing Needs Manual Review
+                            <Badge variant="caution" className="text-xs w-fit mt-1 gap-1">
+                              <AlertTriangle className="w-3 h-3" strokeWidth={1.5} />
+                              Routing needs manual review
                             </Badge>
                           )}
                           <div className="flex items-center gap-1.5 mt-1">
                             <span
                               className={`w-2 h-2 rounded-full ${
-                                slaBreached ? 'bg-red-500 animate-ping' : 'bg-[#B69D0C]'
+                                slaBreached ? 'bg-red-600' : 'bg-[#B69D0C]'
                               }`}
                             ></span>
                             <span
-                              className={`text-xs font-medium ${
-                                slaBreached ? 'text-red-700 font-bold' : 'text-stone-500'
+                              className={`text-xs font-medium tabular-nums ${
+                                slaBreached ? 'text-red-700 font-semibold' : 'text-stone-500'
                               }`}
                             >
                               Wait: {waitMins} min{waitMins === 1 ? '' : 's'}
@@ -217,14 +219,14 @@ export default function PharmacistQueuePage() {
                               <div key={i} className="text-xs text-stone-700 truncate flex items-center gap-1">
                                 <span>{l.product ? `${l.product.name} ${l.product.strength}` : l.rawText}</span>
                                 {l.product?.schedule && (
-                                  <Badge variant={l.product.schedule === 'H1' ? 'h1' : 'h'} className="text-[9px] px-1 py-0">
+                                  <Badge variant={l.product.schedule === 'H1' ? 'h1' : 'h'} className="text-xs px-1.5 py-0">
                                     {l.product.schedule}
                                   </Badge>
                                 )}
                               </div>
                             ))}
                             {ord.lines.length > 2 && (
-                              <span className="text-[10px] text-stone-400 font-semibold block">
+                              <span className="text-xs text-stone-400 font-medium block tabular-nums">
                                 +{ord.lines.length - 2} more item(s)
                               </span>
                             )}

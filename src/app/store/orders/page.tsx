@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import useSWR from 'swr';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { Check } from 'lucide-react';
 
 const fetcher = async (url: string) => {
   const res = await fetch(url);
@@ -258,13 +259,14 @@ export default function StoreOrdersPage() {
                           </Badge>
                           {ord.paymentMethod === 'DIRECT_UPI' && (
                             <span
-                              className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
+                              className={`text-xs font-medium px-2 py-0.5 rounded-md border inline-flex items-center gap-1 ${
                                 isUpiConfirmed
-                                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                                  : 'bg-amber-100 text-amber-900 border-amber-300'
+                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                  : 'bg-amber-50 text-amber-900 border-amber-200'
                               }`}
                             >
-                              {isUpiConfirmed ? '✓ Direct UPI Verified' : 'Direct UPI: Unverified'}
+                              {isUpiConfirmed && <Check className="w-3 h-3" strokeWidth={1.5} />}
+                              {isUpiConfirmed ? 'Direct UPI Verified' : 'Direct UPI: Unverified'}
                             </span>
                           )}
                           <span className="text-xs text-stone-500">
@@ -314,15 +316,16 @@ export default function StoreOrdersPage() {
                             </Button>
                           </div>
                         ) : ord.status === 'DELIVERED' ? (
-                          <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-1 rounded border border-emerald-200">
-                            ✓ Delivered
+                          <span className="text-xs font-medium text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 inline-flex items-center gap-1">
+                            <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
+                            Delivered
                           </span>
                         ) : (
                           <div className="text-right">
                             <Button size="sm" data-testid={`pack-order-btn-${ord.displayId}`} disabled variant="outline">
                               {t('packOrder')}
                             </Button>
-                            <span className="block text-[10px] text-amber-800 font-medium mt-0.5">
+                            <span className="block text-xs text-amber-800 font-medium mt-1">
                               Disabled: Awaiting Pharmacist Prescription Approval
                             </span>
                           </div>
@@ -331,9 +334,9 @@ export default function StoreOrdersPage() {
                     </div>
 
                     {/* Pick List for Store Staff */}
-                    <div className="bg-stone-50 p-3 rounded-md border border-stone-200 text-xs space-y-1">
-                      <span className="font-semibold text-stone-600 uppercase text-[10px] tracking-wider block">
-                        Pick List:
+                    <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 text-xs space-y-1.5">
+                      <span className="font-medium text-stone-600 text-xs block">
+                        Pick list
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {ord.lines.map((l) => (

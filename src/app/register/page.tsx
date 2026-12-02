@@ -79,10 +79,10 @@ function RegisterForm() {
     <div className="max-w-md mx-auto py-12 px-4">
       <Card className="border-stone-200 shadow-md">
         <CardHeader className="text-center">
-          <div className="w-12 h-12 bg-[#B69D0C] text-[#190042] rounded-lg flex items-center justify-center font-black text-2xl mx-auto mb-3 shadow-md border border-[#9c8609]">
+          <div className="w-11 h-11 bg-[#B69D0C] text-[#190042] rounded-lg flex items-center justify-center font-semibold text-xl mx-auto mb-3 border border-[#9c8609]">
             M
           </div>
-          <CardTitle className="text-2xl font-black text-[#190042]">
+          <CardTitle className="text-2xl font-semibold text-stone-900">
             Customer Self-Registration
           </CardTitle>
           <CardDescription className="text-stone-600">
@@ -130,7 +130,7 @@ function RegisterForm() {
                 disabled
                 className="w-full px-3 py-2 bg-stone-100 border border-stone-300 rounded-md text-sm text-stone-500 cursor-not-allowed"
               />
-              <span className="text-[11px] text-stone-500 block mt-0.5">
+              <span className="text-xs text-stone-500 block mt-1">
                 Pharmacist and store-staff accounts are restricted and admin-provisioned only.
               </span>
             </div>
